@@ -1,6 +1,6 @@
 from sqlalchemy import Table, Column, Integer, String, DateTime, func, ForeignKey, Enum
 from sqlalchemy.orm import relationship
-from app.database import Base
+from .database import Base
 
 project_members = Table(
     "project_members",
