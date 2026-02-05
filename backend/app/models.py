@@ -51,3 +51,4 @@ class Task(Base):
     updated_at = Column(DateTime(timezone=True), server_default=func.now(), onupdate=func.now())
 
     project = relationship("Project", back_populates="tasks")
+    status_changed_by_user = relationship("User", foreign_keys="Task.status_changed_by")

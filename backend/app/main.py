@@ -9,14 +9,10 @@ from datetime import datetime
 from .logging_config import get_logger
 from .dependencies import get_db
 
-# Import routers
 from .routes import users, projects, tasks
 
-# Initialize logger
 logger = get_logger(__name__)
 
-
-# Create FastAPI app
 app = FastAPI(
     title="TaskHub API",
     description="A project and task management API",
@@ -34,7 +30,7 @@ app.add_middleware(
 )
 
 
-# Global exception handlers
+#Global exception handlers
 @app.exception_handler(SQLAlchemyError)
 async def sqlalchemy_exception_handler(_request, exc: SQLAlchemyError):
     """Handle database errors globally."""
@@ -94,7 +90,7 @@ def health_check(db: Session = Depends(get_db)):
     - timestamp: Current server time
     """
     try:
-        # Test database connection with a simple query
+        #Test database connection with a simple query
         db.execute(text("SELECT 1"))
         db_status = "connected"
         logger.info("Health check: Database connection successful")
@@ -109,7 +105,7 @@ def health_check(db: Session = Depends(get_db)):
         "version": "1.0.0"
     }
 
-    # Return 503 if database is down
+    #Database is down
     if db_status != "connected":
         return JSONResponse(
             status_code=status.HTTP_503_SERVICE_UNAVAILABLE,

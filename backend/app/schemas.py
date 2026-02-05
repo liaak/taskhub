@@ -56,6 +56,8 @@ class ProjectUpdate(BaseModel):
 
 class ProjectSummary(ProjectBase):
     id: int
+    owner_id: int
+    owner: Optional[UserResponse] = None
     created_at: datetime
 
     class Config:
@@ -64,13 +66,15 @@ class ProjectSummary(ProjectBase):
 class ProjectResponse(ProjectBase):
     id: int
     owner_id: int
+    owner: Optional[UserResponse] = None
     created_at: datetime
 
     class Config:
         from_attributes = True
 
-class AddMember(BaseModel):
-    user_id: int
+
+class AddMemberByEmail(BaseModel):
+    email: EmailStr
 
 class ProjectWithMembers(ProjectResponse):
     members: List[UserResponse] = []
@@ -94,6 +98,7 @@ class TaskResponse(TaskBase):
     id: int
     project_id: int
     status_changed_by: int
+    status_changed_by_user: Optional[UserResponse] = None
     created_at: datetime
     updated_at: datetime
 
